@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBAN Listesi</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background-color: #111b21; color: #e9edef; margin: 0; padding: 20px 16px; display: flex; justify-content: center; }
+  .container { width: 100%; max-width: 450px; }
+  h2 { text-align: center; font-size: 20px; margin-bottom: 20px; color: #00a884; }
+  .card { background-color: #202c33; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+  .info { overflow: hidden; }
+  .name { font-weight: 700; font-size: 16px; margin-bottom: 4px; color: #ffffff; }
+  .iban { font-family: monospace; font-size: 13px; color: #8696a0; word-break: break-all; }
+  button { background-color: #00a884; color: #111b21; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+  button:active { transform: scale(0.95); }
+  button.copied { background-color: #25d366; color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Hızlı IBAN Kopyalama</h2>
+
+  <div class="card">
+    <div class="info">
+      <div class="name">Ahmet Torun</div>
+      <div class="iban">TR070006200016000006639154</div>
+    </div>
+    <button onclick="kopyala(this, 'TR070006200016000006639154')">Kopyala</button>
+  </div>
+
+  <div class="card">
+    <div class="info">
+      <div class="name">Cihan baba</div>
+      <div class="iban">TR280001500158007325000901</div>
+    </div>
+    <button onclick="kopyala(this, 'TR280001500158007325000901')">Kopyala</button>
+  </div>
+
+  <div class="card">
+    <div class="info">
+      <div class="name">kizilkayalar</div>
+      <div class="iban">TR67001570000000156155332</div>
+    </div>
+    <button onclick="kopyala(this, 'TR67001570000000156155332')">Kopyala</button>
+  </div>
+
+  <div class="card">
+    <div class="info">
+      <div class="name">bAMyaci</div>
+      <div class="iban">TR620001009010749094405001</div>
+    </div>
+    <button onclick="kopyala(this, 'TR620001009010749094405001')">Kopyala</button>
+  </div>
+
+  <div class="card">
+    <div class="info">
+      <div class="name">Giresun</div>
+      <div class="iban">TR670004600086888000413480</div>
+    </div>
+    <button onclick="kopyala(this, 'TR670004600086888000413480')">Kopyala</button>
+  </div>
+</div>
+
+<script>
+function kopyala(btn, iban) {
+  navigator.clipboard.writeText(iban).then(() => {
+    const eskiYazi = btn.innerText;
+    btn.innerText = "Kopyalandı ✓";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.innerText = eskiYazi;
+      btn.classList.remove("copied");
+    }, 1500);
+  });
+}
+</script>
+</body>
+</html>
